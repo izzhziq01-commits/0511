@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Original drawing for LIFTOFF, following the balloon shape drawn in game.js -->
+  <defs><radialGradient id="b" cx=".34" cy=".28" r=".8"><stop stop-color="#ff9db8"/><stop offset=".6" stop-color="#ff5c8a"/><stop offset="1" stop-color="#b52a57"/></radialGradient></defs>
+  <rect width="64" height="64" rx="14" fill="#061c42"/>
+  <path d="M32 46c-3 4 4 6 0 12" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/>
+  <path d="m32 41-4 7h8z" fill="#b52a57"/>
+  <ellipse cx="32" cy="25" rx="16" ry="19" fill="url(#b)"/>
+  <ellipse cx="26" cy="17" rx="2.6" ry="5" fill="#fff" fill-opacity=".55" transform="rotate(22 26 17)"/>
+</svg>

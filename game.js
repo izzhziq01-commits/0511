@@ -1,3 +1,4 @@
+/* LIFTOFF (Balloons), 2026: balloon inflation, birds and canvas rendering. Credits and asset licensing: CREDITS.md */
 (() => {
   'use strict';
 
@@ -188,12 +189,12 @@
       }
       if (count) {
         if (meter) meter.dataset.state = result.success ? 'success' : 'miss';
-        if (timingHint) timingHint.textContent = result.success ? 'NICE' : 'POP';
+        if (timingHint) timingHint.textContent = result.success ? 'Nice!' : 'Pop!';
         window.dispatchEvent(new CustomEvent('balloon-released', { detail: { ...result, balloonCount: CLUSTER_SIZE } }));
         hideMeter(350);
       } else {
         if (meter) meter.dataset.state = 'idle';
-        if (timingHint) timingHint.textContent = 'HOLD';
+        if (timingHint) timingHint.textContent = 'Hold';
         hideMeter();
       }
     }
@@ -249,13 +250,16 @@
     if (meter) {
       meter.hidden = false;
       meter.dataset.state = 'inflating';
+      // A fingertip hides a small gauge, so touch gets a larger ring.
+      meter.dataset.touch = String(event.pointerType === 'touch');
+      const reach = event.pointerType === 'touch' ? 80 : 60;
       // Stay at the press location; clamp only to keep the ring on screen.
-      meter.style.left = `${Math.max(36, Math.min(width - 36, event.clientX))}px`;
-      meter.style.top = `${Math.max(36, Math.min(height - 85, event.clientY))}px`;
+      meter.style.left = `${Math.max(reach, Math.min(width - reach, event.clientX))}px`;
+      meter.style.top = `${Math.max(reach, Math.min(height - reach - 32, event.clientY))}px`;
     }
     if (needle) needle.setAttribute('transform', 'rotate(0 32 32)');
     if (pressureRing) pressureRing.setAttribute('stroke-dasharray', `0 ${CIRCUMFERENCE}`);
-    if (timingHint) timingHint.textContent = 'HOLD';
+    if (timingHint) timingHint.textContent = 'Hold';
   });
 
   document.addEventListener('pointermove', (event) => {
@@ -366,7 +370,7 @@
       const result = timing(held);
       if (needle) needle.setAttribute('transform', `rotate(${result.pressure * 360} 32 32)`);
       if (pressureRing) pressureRing.setAttribute('stroke-dasharray', `${result.pressure * CIRCUMFERENCE} ${CIRCUMFERENCE}`);
-      if (timingHint) timingHint.textContent = result.success ? 'RELEASE' : result.pressure > held.zoneStart + held.zoneWidth ? 'MISSED' : 'HOLD';
+      if (timingHint) timingHint.textContent = result.success ? 'Let go!' : result.pressure > held.zoneStart + held.zoneWidth ? 'Too late' : 'Hold';
       if (meter) meter.dataset.state = result.success ? 'ready' : result.pressure > held.zoneStart + held.zoneWidth ? 'danger' : 'inflating';
     }
     for (let i = balloons.length - 1; i >= 0; i--) {
@@ -396,7 +400,7 @@
           }
           held = null;
           window.dispatchEvent(new CustomEvent('balloon-popped'));
-          if (timingHint) timingHint.textContent = 'POP';
+          if (timingHint) timingHint.textContent = 'Pop!';
           hideMeter(350);
           if (meter) meter.dataset.state = 'miss';
         }
@@ -429,7 +433,7 @@
         const ease = 1 - Math.pow(1 - travel, 3);
         balloon.x = balloon.releaseX + (targetX - balloon.releaseX) * ease;
         balloon.y = balloon.releaseY + (targetY - balloon.releaseY) * ease;
-        ctx.strokeStyle = 'rgba(65, 70, 75, 0.65)';
+        ctx.strokeStyle = 'rgba(236, 241, 250, 0.6)';
         ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.moveTo(balloon.x, balloon.y + balloon.radius * 1.1);

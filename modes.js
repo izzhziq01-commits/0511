@@ -1,3 +1,4 @@
+/* LIFTOFF (Balloons), 2026: difficulty settings. Credits and asset licensing: CREDITS.md */
 window.balloonModes = {
   casual: {
     name: 'Casual', zoneMin: 0.14, zoneRange: 0.03,

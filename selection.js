@@ -1,8 +1,21 @@
+/* LIFTOFF (Balloons), 2026: object selection. Credits and asset licensing: CREDITS.md */
 (() => {
   const grid = document.getElementById('choice-grid');
   const cards = [];
   const groups = new Map();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The same balloon the canvas draws, tied on in SVG. The yellow one is the button.
+  const balloon = (x, y, r, light, mid, dark, id) => `
+    <radialGradient id="${id}" cx=".32" cy=".28" r=".85"><stop stop-color="${light}"/><stop offset=".6" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></radialGradient>
+    <path d="M${x} ${y + r * .93}l${-r * .1} ${r * .18}h${r * .2}z" fill="${dark}"/>
+    <ellipse cx="${x}" cy="${y}" rx="${r * .86}" ry="${r}" fill="url(#${id})"/>
+    <ellipse cx="${x - r * .32}" cy="${y - r * .42}" rx="${r * .1}" ry="${r * .22}" fill="#fff" fill-opacity=".5" transform="rotate(24 ${x - r * .32} ${y - r * .42})"/>`;
+  const bouquet = card => `<svg viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M34 108L100 200M166 108L100 200M52 62L100 200M150 60L100 200M100 126L100 200" stroke="#fff" stroke-opacity=".6" stroke-width="1.3"/>
+    ${balloon(50, 34, 30, '#8fb4ff', '#3d63d8', '#1f358c', `c${card}b1`)}${balloon(152, 32, 30, '#ff9db8', '#e0406f', '#96204a', `c${card}b2`)}
+    ${balloon(30, 82, 28, '#ffb27d', '#e2682c', '#97401a', `c${card}b3`)}${balloon(170, 82, 28, '#c79bff', '#7f3fd0', '#4c2186', `c${card}b4`)}
+    <g class="press">${balloon(100, 66, 62, '#fff2b0', '#ffe16a', '#f0bd3a', `c${card}b5`)}<text x="100" y="64">Lift</text><text x="100" y="88">off</text></g></svg>`;
 
   function select(index, scroll = false) {
     cards.forEach((card, i) => {
@@ -26,24 +39,27 @@
       section.setAttribute('aria-labelledby', title.id);
       const row = document.createElement('div');
       row.className = 'difficulty-cards';
-      section.append(title, row);
+      section.append(row, title);
       grid.appendChild(section);
       groups.set(mission.difficulty, row);
     }
     const element = document.createElement('article');
     element.className = 'choice-card';
     element.dataset.difficulty = mission.difficulty;
-    element.style.setProperty('--card-index', index);
+    Object.entries({ size: mission.lineupSize, ratio: mission.ratio, foot: mission.footInset, attach: mission.attachY })
+      .forEach(([key, value]) => element.style.setProperty(`--${key}`, value));
     const button = document.createElement('button');
     button.className = 'card-select';
     button.type = 'button';
-    button.setAttribute('aria-label', `Select ${mission.name}`);
-    button.innerHTML = `<span class="card-art">${mission.image ? `<img src="${mission.image}" alt="">` : `<span class="choice-emoji" aria-hidden="true">${mission.emoji}</span>`}</span><span class="card-caption"><span class="choice-name">${mission.name}</span></span>`;
+    // Five balloons per successful release, as in the game itself.
+    const load = `${mission.goal * 5} balloons`;
+    button.setAttribute('aria-label', `Select ${mission.name}, ${load}`);
+    button.innerHTML = `<span class="card-art"><img src="${mission.image}" alt="${mission.alt}" width="1000" height="${Math.round(mission.ratio * 1000)}"></span><span class="card-caption"><span class="choice-name">${mission.name}</span><span class="choice-load">${load}</span></span>`;
     const play = document.createElement('a');
     play.className = 'card-play';
     play.href = `play.html?item=${encodeURIComponent(id)}&mode=${mission.difficulty}`;
-    play.textContent = 'LIFT OFF →';
     play.setAttribute('aria-label', `Lift off with ${mission.name}`);
+    play.innerHTML = bouquet(index);
     element.append(button, play);
     groups.get(mission.difficulty).appendChild(element);
     cards.push({ element, button, play, name: mission.name, difficulty: window.balloonModes[mission.difficulty].name });

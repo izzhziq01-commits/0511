@@ -1,3 +1,4 @@
+/* LIFTOFF (Balloons), 2026: round rules, flight and synthesised Web Audio sound. Credits and asset licensing: CREDITS.md */
 (() => {
   const requestedItem = new URLSearchParams(location.search).get('item');
   const item = requestedItem === 'piano' ? 'fridge' : requestedItem;
@@ -44,7 +45,7 @@
   roundClock.setAttribute('aria-label', `${ROUND_SECONDS} seconds remaining`);
   document.getElementById('mission-title').textContent = `Lift the ${mission.name}`;
 
-  object.innerHTML = mission.image ? `<img src="${mission.image}" alt="${mission.name}">` : `<span role="img" aria-label="${mission.name}">${mission.emoji}</span>`;
+  object.innerHTML = mission.image ? `<img src="${mission.image}" alt="${mission.alt}">` : `<span role="img" aria-label="${mission.name}">${mission.emoji}</span>`;
   progress.max = targetBalloons;
   object.dataset.attachY = String(mission.attachY);
   object.style.setProperty('--foot-adjust', `${(mission.footInset || 0) * 100}%`);
@@ -117,25 +118,42 @@
     } catch { /* Sound is optional; play remains available without audio. */ }
   }
 
+  // One line of coaching, in the place the player already reads.
+  const prompt = document.getElementById('hold-prompt');
+  const warning = document.getElementById('bird-warning');
+  const tapWord = window.matchMedia('(hover: none)').matches ? 'Tap' : 'Click';
+  let good = 0;
+  let promptTimer;
+  function coach(text, seconds = 0) {
+    clearTimeout(promptTimer);
+    prompt.innerHTML = text;
+    prompt.classList.remove('is-dismissed');
+    if (seconds) promptTimer = setTimeout(() => prompt.classList.add('is-dismissed'), seconds * 1000);
+  }
+  function showBirds(visible) {
+    warning.hidden = !visible;
+    document.body.classList.toggle('has-birds', visible);
+  }
+
   function finish(won) {
     ended = true;
     document.body.dataset.gameEnded = 'true';
     clearInterval(clock);
     window.dispatchEvent(new CustomEvent('round-ended'));
     roundClock.classList.remove('is-ticking');
-    document.getElementById('bird-warning').hidden = true;
+    showBirds(false);
     document.getElementById('bird-deflect').hidden = true;
     dialog.dataset.outcome = won ? 'pass' : 'fail';
     document.getElementById('result-title').textContent = won ? 'YOU PASS' : 'YOU FAIL';
     const resultDescription = document.getElementById('result-description');
     resultDescription.hidden = won;
-    resultDescription.textContent = won ? '' : `${mission.name} · ${document.getElementById('lift-percent').textContent}`;
+    resultDescription.textContent = won ? '' : `Time ran out with the ${mission.name} at ${document.getElementById('lift-percent').textContent}.`;
     document.getElementById('play-again').hidden = won;
     const nextMode = { casual: 'challenger', challenger: 'hardcore' }[window.balloonModeId];
     if (!won) {
       const easierMode = { hardcore: 'challenger', challenger: 'casual' }[window.balloonModeId];
       const copy = document.getElementById('next-challenge-copy');
-      const link = document.getElementById('next-challenge');
+      const link = document.getElementById('easier-challenge');
       copy.textContent = easierMode === 'challenger'
         ? 'Picked Hardcore. Got humbled. Try Challenger?'
         : easierMode === 'casual'
@@ -143,7 +161,7 @@
           : 'Even the backpack said no. Take a breath and try again.';
       copy.hidden = false;
       if (easierMode) {
-        link.textContent = `Try ${window.balloonModes[easierMode].name} →`;
+        link.textContent = `Try ${window.balloonModes[easierMode].name}`;
         link.href = `choose.html?suggest=${easierMode}`;
         link.hidden = false;
       }
@@ -152,7 +170,7 @@
       const link = document.getElementById('next-challenge');
       copy.textContent = 'Staria was the warm-up. Think you can lift 이즈 house?';
       copy.hidden = false;
-      link.textContent = 'Take on 이즈 house →';
+      link.textContent = 'Take on 이즈 house';
       link.href = 'play.html?item=house&mode=hardcore';
       link.hidden = false;
     } else if (won && nextMode) {
@@ -160,10 +178,12 @@
       const link = document.getElementById('next-challenge');
       copy.textContent = nextMode === 'challenger' ? 'Nice lift! Ready for something tougher?' : 'Challenger cleared. Think you can handle Hardcore?';
       copy.hidden = false;
-      link.textContent = `Try ${window.balloonModes[nextMode].name} →`;
+      link.textContent = `Try ${window.balloonModes[nextMode].name}`;
       link.href = `choose.html?suggest=${nextMode}`;
       link.hidden = false;
     }
+    // Lifting the house is the end of the line, so choosing again becomes the main action.
+    if (won && document.getElementById('next-challenge').hidden) document.getElementById('choose-another').className = 'balloon-button';
     document.body.classList.add('is-finished');
     if (won) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -183,7 +203,7 @@
       }, { once: true });
       object.classList.add('is-launching');
       // Also covers reduced motion and a tab that was backgrounded during take-off.
-      setTimeout(revealResult, reducedMotion ? 350 : 2800);
+      setTimeout(revealResult, reducedMotion ? 350 : 2400);
     } else {
       dialog.showModal();
     }
@@ -195,7 +215,7 @@
     if (event.button === 0 && event.isPrimary && !event.target.closest('button, a, dialog') && !ended && started === null) {
       unlockAudio();
       started = performance.now();
-      document.getElementById('hold-prompt').classList.add('is-dismissed');
+      document.body.classList.add('is-started');
     }
   });
   const clock = setInterval(() => {
@@ -218,14 +238,15 @@
     for (const wave of birdWaves) {
       if (!wave.warned && elapsed >= wave.arrival) {
         wave.warned = true;
-        document.getElementById('bird-warning').textContent = mode.birdCount > 1 ? 'Flock incoming — chase each bird away!' : 'Bird approaching — click it to protect your balloons!';
-        document.getElementById('bird-warning').hidden = false;
+        warning.textContent = mode.birdCount > 1 ? `Flock incoming! ${tapWord} each bird to chase it away.` : `Bird incoming! ${tapWord} it to chase it away.`;
+        showBirds(true);
         tone(780);
       }
       if (!wave.launched && elapsed >= wave.arrival + 1.5) {
         wave.launched = true;
-        document.getElementById('bird-warning').hidden = true;
         window.dispatchEvent(new CustomEvent('bird-launch'));
+        // Keep the instruction up while the birds are actually on screen.
+        setTimeout(() => showBirds(false), 2600);
       }
     }
   }, 200);
@@ -234,7 +255,9 @@
     // First cluster pulls the ropes taut; the second starts lifting.
     const fraction = Math.max(0, Math.min((count - CLUSTER_SIZE) / (targetBalloons - CLUSTER_SIZE), 1));
     progress.value = fraction * targetBalloons;
-    document.getElementById('lift-percent').textContent = `${Math.round(fraction * 100)}%`;
+    const percent = document.getElementById('lift-percent');
+    percent.textContent = `${Math.round(fraction * 100)}%`;
+    percent.style.setProperty('--air', fraction);
     liftFraction = fraction;
     document.body.dataset.streak = String(streak);
   }
@@ -247,6 +270,9 @@
       window.dispatchEvent(new CustomEvent('balloon-detach'));
     }
     renderLift();
+    coach(late
+      ? `Too late${lost ? ', one balloon lost' : ''}. Let go while it is on <b>green</b>.`
+      : 'Too early. Hold until the needle reaches <b>green</b>.', good >= 2 ? 1.8 : 0);
     tone(130);
   }
 
@@ -258,6 +284,10 @@
     }
     count += CLUSTER_SIZE;
     streak++;
+    good++;
+    if (good === 1) coach('Five balloons tied on. The next five lift it off the ground.');
+    else if (good === 2) coach('It is lifting. Keep going!', 1.8);
+    else prompt.classList.add('is-dismissed');
     renderLift();
     tone(400 + Math.min(streak, 10) * 40);
     if (count >= targetBalloons) finish(true);
@@ -270,6 +300,7 @@
     count = Math.max(0, count - event.detail.count);
     streak = 0;
     renderLift();
+    coach(`A bird popped ${event.detail.count > 1 ? `${event.detail.count} balloons` : 'a balloon'}.`, 1.8);
     tone(160);
   });
   window.addEventListener('bird-scared', () => {
@@ -280,7 +311,6 @@
     sound = !sound;
     if (sound) unlockAudio();
     event.currentTarget.setAttribute('aria-label', sound ? 'Turn sound off' : 'Turn sound on');
-    event.currentTarget.title = sound ? 'Turn sound off' : 'Turn sound on';
     event.currentTarget.setAttribute('aria-pressed', String(sound));
     tone(550);
   });

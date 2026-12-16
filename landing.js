@@ -1,3 +1,4 @@
+/* LIFTOFF (Balloons), 2026: scroll-driven intro. Credits and asset licensing: CREDITS.md */
 (() => {
   const journey = document.getElementById('landing-journey');
   const balloon = document.getElementById('transition-balloon');
@@ -42,6 +43,7 @@
     balloon.style.setProperty('--art-height', `${artWidth / imageRatio}px`);
     balloon.style.setProperty('--cover-size', `${coverSize}px`);
     balloon.style.setProperty('--balloon-scale', String(reducedMotion.matches ? 1 : 1 - eased * (1 - finalScale)));
+    balloon.style.setProperty('--shrink', String(reducedMotion.matches ? 0 : Math.min(1, shrink * 3)));
     balloon.style.opacity = reducedMotion.matches ? String(1 - shrink) : '1';
     content.style.opacity = String(Math.max(0, 1 - progress / 0.13));
     content.style.transform = reducedMotion.matches ? 'none' : `translateY(${-Math.min(progress / 0.13, 1) * 45}px)`;
@@ -52,7 +54,10 @@
       word.style.opacity = String(amount);
       word.style.transform = reducedMotion.matches ? 'none' : `translateY(${(1 - amount) * 14}px)`;
     });
-    hint.style.opacity = String(Math.max(0, 1 - progress / 0.12));
+    // The way forward stays visible until the balloon itself starts to move.
+    const hintOpacity = Math.max(0, 1 - Math.max(0, progress - 0.74) / 0.06);
+    hint.style.opacity = String(hintOpacity);
+    hint.style.visibility = hintOpacity ? 'visible' : 'hidden';
     if (progress >= 0.995 && !leaving) {
       leaving = true;
       window.location.assign('choose.html?intro=balloon');
@@ -65,6 +70,12 @@
     requestAnimationFrame(render);
   }
 
+  // Pressing the hint does the scrolling: first to the instructions, then onwards.
+  hint.addEventListener('click', () => {
+    const distance = journey.offsetHeight - window.innerHeight;
+    const target = window.scrollY / distance < 0.55 ? 0.64 : 1;
+    window.scrollTo({ top: distance * target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   reducedMotion.addEventListener('change', schedule);

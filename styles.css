@@ -1,3 +1,4 @@
+/* LIFTOFF (Balloons), 2026: canvas overlay styles. Credits and asset licensing: CREDITS.md */
 /* Keep the existing document layout; balloons are a non-blocking overlay. */
 #game-canvas {
   position: fixed;

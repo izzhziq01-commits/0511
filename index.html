@@ -1,22 +1,38 @@
 <!DOCTYPE html>
+<!--
+  LIFTOFF (Balloons) - Web Interaction Design midterm project, 2026
+  Source: https://github.com/izzhziq01-commits/0511
+  Plain HTML, CSS and JavaScript. No third-party libraries or audio files. Typeface: Anybody (SIL OFL 1.1).
+  Developed with AI assistance (OpenAI Codex); includes AI-generated artwork.
+  Asset sources and licensing status: see CREDITS.md
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Balloons</title>
+  <title>LIFTOFF — Let’s Blow Up Some Balloons!</title>
+  <meta name="description" content="LIFTOFF is a browser mini-game: hold to inflate balloons, release inside the green arc, and lift a backpack, a sofa or a whole house in under 30 seconds.">
+  <link rel="canonical" href="https://izzhziq01-commits.github.io/0511/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#061c42">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LIFTOFF">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="LIFTOFF — Let’s Blow Up Some Balloons!">
+  <meta property="og:description" content="LIFTOFF is a browser mini-game: hold to inflate balloons, release inside the green arc, and lift a backpack, a sofa or a whole house in under 30 seconds.">
+  <meta property="og:url" content="https://izzhziq01-commits.github.io/0511/">
+  <meta property="og:image" content="https://izzhziq01-commits.github.io/0511/thumbnail.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="480">
+  <meta property="og:image:alt" content="A yellow and blue house lifted by a bouquet of colourful balloons over a city at sunset, with the title Balloons!">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="base.css">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #9bc9df;
-    }
-
     .landing-journey { height: 420svh; }
 
     .landing-page {
@@ -29,10 +45,6 @@
       overflow: hidden;
       isolation: isolate;
       background: #061c42 url("menu-balloon-sky.png") center / cover no-repeat;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .transition-balloon {
@@ -46,7 +58,11 @@
       will-change: transform;
       pointer-events: none;
       z-index: -1;
-      background: url("landing-balloon-city.png") center / var(--art-width, 100vw) var(--art-height, 100vh) no-repeat;
+      /* Shading arrives as the picture turns into a balloon; sky and water carry on past its edges. */
+      background:
+        radial-gradient(ellipse at 42% 36%, transparent 48%, rgb(6 28 66 / calc(var(--shrink, 0) * .6)) 74%),
+        url("landing-balloon-city.png") center / var(--art-width, 100vw) var(--art-height, 100vh) no-repeat,
+        linear-gradient(#01143a 50%, #4c3952 50%);
 
     }
 
@@ -72,85 +88,24 @@
       background: #fff9;
     }
 
-    .logo {
-      position: absolute;
-      top: 32px;
-      left: 42px;
+    .logo { position: absolute; top: 31px; left: var(--edge); }
 
-      color: white;
-      font-size: 14px;
-      font-weight: bold;
-    }
+    .content { position: absolute; left: var(--edge); right: var(--edge); top: 50%; transform: translateY(-58%); }
+    .content h1 { margin: 0; text-transform: uppercase; line-height: .95; letter-spacing: -.015em; }
+    .content h1 span { display: block; }
+    .headline-lead { margin-bottom: .22em; font-size: clamp(22px, 3.1vw, 46px); font-weight: 600; letter-spacing: 0; }
+    /* The word fills with air once, when the page opens. */
+    .headline-air { font-size: clamp(30px, 9.6vw, 148px); font-weight: 900; font-stretch: 150%; white-space: nowrap; animation: inflate 1.5s .25s var(--ease) both; }
+    @keyframes inflate { from { font-weight: 300; font-stretch: 50%; } }
 
-    .content {
-      text-align: center;
-      padding: 80px 20px;
-    }
-
-    .content p {
-      color: #fff;
-      font-size: clamp(20px, 2.7vw, 34px);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .content h1 {
-      color: #fff;
-      font-size: clamp(52px, 8.3vw, 108px);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -2px;
-      margin-bottom: 30px;
-    }
-
-    .landing-instructions {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(1000px, calc(100% - 48px));
-      transform: translate(-50%, -50%);
-      color: #fff;
-      font-family: inherit;
-      font-size: clamp(30px, 5.2vw, 68px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -.035em;
-      text-align: center;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .instruction-line { display: block; margin: .15em 0; }
+    .landing-instructions { position: absolute; left: var(--edge); right: var(--edge); top: 50%; transform: translateY(-58%); opacity: 0; pointer-events: none; }
+    .landing-instructions p { margin: 0; font-size: clamp(29px, 5vw, 76px); font-weight: 800; line-height: 1.14; letter-spacing: -.02em; }
+    .instruction-line { display: block; text-wrap: balance; }
     .instruction-word { display: inline-block; opacity: 0; }
 
-    .scroll-hint {
-      position: absolute;
-      left: 50%;
-      bottom: max(30px, env(safe-area-inset-bottom));
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 15px 23px;
-      border: 1px solid rgba(255, 255, 255, .65);
-      border-radius: 40px;
-      background: rgba(4, 18, 41, .9);
-      box-shadow: 0 5px 24px rgba(0, 0, 0, .3);
-      color: #fff;
-      font-size: clamp(12px, 1.1vw, 15px);
-      font-weight: 700;
-      letter-spacing: .08em;
-      white-space: nowrap;
-      pointer-events: none;
-    }
+    .scroll-hint { position: absolute; left: var(--edge); bottom: max(40px, calc(env(safe-area-inset-bottom) + 28px)); }
 
-    .scroll-hint .scroll-mouse { display: block; position: relative; width: 22px; height: 33px; border: 2px solid #ffe16a; border-radius: 12px; flex-shrink: 0; }
-    .scroll-mouse::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; border-radius: 2px; background: #ffe16a; transform: translateX(-50%); animation: scroll-wheel 1.5s ease-in-out infinite; }
-    .scroll-hint .scroll-arrow { display: block; color: #ffe16a; font-size: 24px; line-height: 1; animation: scroll-nudge 1.5s ease-in-out infinite; }
-    @keyframes scroll-nudge { 50% { transform: translateY(5px); } }
-    @keyframes scroll-wheel { 0%, 100% { opacity: .4; transform: translate(-50%, 0); } 50% { opacity: 1; transform: translate(-50%, 6px); } }
-    @media (prefers-reduced-motion: reduce) { .scroll-hint .scroll-arrow, .scroll-mouse::after { animation: none; } }
-    .skip-intro { position: fixed; top: 12px; left: 50%; transform: translate(-50%, -200%); z-index: 10000; color: #183346; background: white; padding: 12px 20px; border-radius: 4px; }
+    .skip-intro { position: fixed; top: 12px; left: 50%; transform: translate(-50%, -200%); z-index: 10000; color: var(--night); background: var(--press); padding: 12px 20px; }
     .skip-intro:focus { transform: translate(-50%, 0); }
 
     .balloon-layer {
@@ -201,21 +156,16 @@
       }
     }
 
-    @media (max-width: 600px) {
-      .logo {
-        top: 24px;
-        left: 24px;
-      }
-
-      .content h1 {
-        letter-spacing: -1px;
-      }
-
+    @media (max-height: 500px) {
+      .content, .landing-instructions { top: 46%; }
+      .headline-air { font-size: min(9.6vw, 72px); }
+      .landing-instructions p { font-size: 32px; }
+      .scroll-hint { bottom: 18px; min-height: 56px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .cursor-balloon { display: none; }
-      .scroll-hint span { animation: none; }
+      .headline-air { animation: none; }
       .transition-balloon { will-change: auto; }
     }
   </style>
@@ -226,13 +176,10 @@
   <main class="landing-journey" id="landing-journey">
   <section class="landing-page" aria-label="Scroll down to choose an object">
     <div class="transition-balloon" id="transition-balloon" aria-hidden="true"></div>
-    <div class="logo">LIFTOFF</div>
+    <div class="logo wordmark">LIFTOFF</div>
 
     <div class="content">
-      <p>LET’S BLOW UP SOME</p>
-      <h1>BALLOONS!</h1>
-
-
+      <h1><span class="headline-lead">Let’s blow up some</span> <span class="headline-air">Balloons!</span></h1>
     </div>
     <div class="landing-instructions" id="landing-instructions">
       <p aria-label="Easy. Just lift it in under 30 seconds! Watch out for incoming birds. Good luck!">
@@ -242,7 +189,7 @@
         <span class="instruction-line" aria-hidden="true">Good luck!</span>
       </p>
     </div>
-    <div class="scroll-hint" id="scroll-hint"><span class="scroll-mouse" aria-hidden="true"></span>SCROLL TO LIFT OFF<span class="scroll-arrow" aria-hidden="true">↓</span></div>
+    <button class="scroll-hint balloon-button" id="scroll-hint" type="button">Scroll to lift off</button>
   </section>
   </main>
   <noscript><a href="choose.html">Choose an object →</a></noscript>
@@ -258,7 +205,7 @@
     document.addEventListener("pointermove", function (event) {
       if (event.pointerType === "touch" || reducedMotion.matches) return;
       const now = performance.now();
-      if (now - lastBalloonTime < 65) return;
+      if (now - lastBalloonTime < 90) return;
       lastBalloonTime = now;
       const balloon = document.createElement("div");
       balloon.className = "cursor-balloon";
