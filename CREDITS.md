@@ -49,7 +49,7 @@ OpenAI's [Terms of Use](https://openai.com/policies/row-terms-of-use/) (effectiv
 
 ## Images: origin not verified
 
-These were added to the project by the author. The files contain no source, author or licence metadata, and no original was found. No claim about their origin or licence is made here.
+These were added to the project by the author. The files contain no source, author or licence metadata, and no original was found in the project folders, the Codex output folder, or a visual comparison with about 3,900 local images. No claim about their origin or licence is made here.
 
 | File | Used for |
 |---|---|
@@ -60,7 +60,6 @@ These were added to the project by the author. The files contain no source, auth
 | `fridge.png` | Fridge object |
 | `bicycle.png` | Bicycle object |
 | `backpack.png` | Backpack object |
-| `site-background-navy.png` | Earlier navy background (kept in the project, not currently used) |
 
 ## Trademarks
 
@@ -69,6 +68,6 @@ These were added to the project by the author. The files contain no source, auth
 ## Thumbnails
 
 - `thumbnail.jpg`: the game's own render of the balloons and house, over `landing-balloon-city.png`, with the landing page title
-- `thumbnail.mp4`: screen recording of the working website, edited for length and speed, no audio
+- `thumbnail.mp4`: screen recording of the working website, edited to 10 seconds, no audio
 
-Both include the unverified images listed above.
+Both include some of the unverified images listed above.
