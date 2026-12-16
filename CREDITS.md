@@ -56,7 +56,7 @@ These were added to the project by the author. The files contain no source, auth
 | `landing-balloon-city.png` | Landing page background, thumbnail |
 | `menu-balloon-sky.png` | Landing page transition background |
 | `game-night-city.png` | Hardcore level background |
-| `house.png` | "이즈 house" object, thumbnail |
+| `house.png` | "이즈 house" object, video thumbnail |
 | `fridge.png` | Fridge object |
 | `bicycle.png` | Bicycle object |
 | `backpack.png` | Backpack object |
@@ -67,7 +67,7 @@ These were added to the project by the author. The files contain no source, auth
 
 ## Thumbnails
 
-- `thumbnail.jpg`: the game's own render of the balloons and house, over `landing-balloon-city.png`, with the landing page title
+- `thumbnail.jpg`: the landing page title over `landing-balloon-city.png`
 - `thumbnail.mp4`: screen recording of the working website, edited to 10 seconds, no audio
 
 Both include some of the unverified images listed above.
