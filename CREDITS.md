@@ -53,10 +53,10 @@ These were added to the project by the author. The files contain no source, auth
 
 | File | Used for |
 |---|---|
-| `landing-balloon-city.png` | Landing page background, thumbnail |
+| `landing-balloon-city.png` | Landing page background, video thumbnail |
 | `menu-balloon-sky.png` | Landing page transition background |
 | `game-night-city.png` | Hardcore level background |
-| `house.png` | "이즈 house" object, video thumbnail |
+| `house.png` | "이즈 house" object |
 | `fridge.png` | Fridge object |
 | `bicycle.png` | Bicycle object |
 | `backpack.png` | Backpack object |
@@ -67,7 +67,7 @@ These were added to the project by the author. The files contain no source, auth
 
 ## Thumbnails
 
-- `thumbnail.jpg`: the landing page title over `landing-balloon-city.png`
-- `thumbnail.mp4`: screen recording of the working website, edited to 10 seconds, no audio
+Composed for this submission from the project's own typeface, colours, shapes and images, with AI assistance (Anthropic Claude Code).
 
-Both include some of the unverified images listed above.
+- `thumbnail.jpg`: the title lifting `sofa-beige-3d.png`
+- `thumbnail.mp4`: motion piece showing the game's hold-and-release interaction, no audio. Uses `game-challenger.png`, `sofa-beige-3d.png` and `landing-balloon-city.png` (origin not verified, see above). It is a shortened recomposition, not a screen recording
