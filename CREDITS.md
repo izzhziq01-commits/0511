@@ -5,7 +5,7 @@ Author: GitHub [@izzhziq01-commits](https://github.com/izzhziq01-commits)
 Website: https://izzhziq01-commits.github.io/0511/
 Source: https://github.com/izzhziq01-commits/0511
 
-Audit date: 16 December 2026. "Verified" means supported by embedded file metadata or by the project's own development log. Anything without that evidence is listed as unverified.
+Last updated: 17 December 2026. "Verified" means supported by embedded file metadata or by the project's own development log. "Creator-confirmed" means stated by the project's author, without independent technical verification.
 
 ## Code
 
@@ -47,9 +47,9 @@ These files carry embedded C2PA Content Credentials naming OpenAI's media servic
 
 OpenAI's [Terms of Use](https://openai.com/policies/row-terms-of-use/) (effective 1 January 2026) assign OpenAI's rights in output to the user, to the extent the law permits. They do not guarantee that output is unique, and they make the user responsible for having the rights to any reference image supplied.
 
-## Images: origin not verified
+## Images: creator-confirmed as AI-generated
 
-These were added to the project by the author. The files contain no source, author or licence metadata, and no original was found in the project folders, the Codex output folder, or a visual comparison with about 3,900 local images. No claim about their origin or licence is made here.
+The author of this project confirmed on 17 December 2026 that they generated these seven images with AI for this project. The original prompts and generation metadata are no longer available, so this rests on the author's statement and has not been independently verified. The generation tool and its licence terms are not recorded here, and no licence claim is made.
 
 | File | Used for |
 |---|---|
@@ -70,4 +70,4 @@ These were added to the project by the author. The files contain no source, auth
 Composed for this submission from the project's own typeface, colours, shapes and images, with AI assistance (Anthropic Claude Code).
 
 - `thumbnail.jpg`: the title lifting `sofa-beige-3d.png`
-- `thumbnail.mp4`: motion piece showing the game's hold-and-release interaction, no audio. Uses `game-challenger.png`, `sofa-beige-3d.png` and `landing-balloon-city.png` (origin not verified, see above). It is a shortened recomposition, not a screen recording
+- `thumbnail.mp4`: motion piece showing the game's hold-and-release interaction, no audio. Uses `game-challenger.png`, `sofa-beige-3d.png` and `landing-balloon-city.png` (creator-confirmed as AI-generated, see above). It is a shortened recomposition, not a screen recording
